@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zulqarnain ChatGPT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="zulqarnain-app">
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-top">
+        <button id="brand-home" type="button" class="brand-btn">
+          <span class="logo-badge" aria-hidden="true">ZC</span>
+          <span class="brand-text">Zulqarnain ChatGPT</span>
+        </button>
+        <div class="sidebar-actions">
+          <button id="search-chats-btn" type="button" class="icon-ghost" title="Search chats">⌕</button>
+          <button id="toggle-sidebar-btn" type="button" class="icon-ghost" title="Toggle sidebar">◫</button>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button id="new-chat-btn" type="button" class="nav-item active" data-view="chat">
+          <span>New chat</span>
+        </button>
+        <button type="button" class="nav-item" data-view="library">
+          <span>Library</span>
+        </button>
+        <button type="button" class="nav-item" data-view="images">
+          <span>Images</span>
+        </button>
+        <button type="button" class="nav-item" data-view="scheduled">
+          <span>Scheduled</span>
+        </button>
+        <button type="button" class="nav-item" data-view="students">
+          <span>Students</span>
+        </button>
+        <button type="button" class="nav-item" data-view="more">
+          <span>More</span>
+        </button>
+      </nav>
+
+      <div class="notebooks-section">
+        <div class="section-header">
+          <span>Notebooks</span>
+        </div>
+        <button id="new-notebook-btn" type="button" class="nav-item subtle">
+          <span>+ New notebook</span>
+        </button>
+        <div id="notebook-list" class="notebook-list">
+          <div class="notebook-empty">All &gt;</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="profile-chip">
+          <span class="avatar">Z</span>
+          <span class="profile-name">zulqarnain haider</span>
+        </div>
+        <button id="settings-btn" type="button" class="icon-ghost" title="Settings">⚙</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" type="button" class="icon-ghost mobile-only">☰</button>
+          <span id="view-title" class="view-title"></span>
+        </div>
+        <div class="topbar-right">
+          <button id="get-app-btn" type="button" class="pill-btn">Get app</button>
+          <button id="upgrade-btn" type="button" class="pill-btn accent">+ Upgrade</button>
+          <button id="clear-btn" type="button" class="icon-ghost" title="Clear chat">↺</button>
+        </div>
+      </header>
+
+      <main id="workspace-main" class="workspace-main">
+        <section id="hero-state" class="hero-state">
+          <div class="hero-logo">ZC</div>
+          <h1 class="hero-title">Where should we start?</h1>
+        </section>
+
+        <section id="chat" class="chat-thread hidden"></section>
+        <section id="secondary-view" class="secondary-view hidden"></section>
+      </main>
+
+      <footer class="composer-wrap">
+        <div id="attachment-bar" class="attachment-bar hidden"></div>
+        <div id="mode-bar" class="mode-bar hidden"></div>
+
+        <div id="plus-menu" class="plus-menu hidden" role="menu">
+          <button type="button" class="menu-item" data-action="upload">
+            <span>Upload files</span>
+          </button>
+          <button type="button" class="menu-item" data-action="drive">
+            <span>Add from Drive</span>
+          </button>
+          <button type="button" class="menu-item" data-action="more-uploads">
+            <span>More uploads</span>
+          </button>
+          <hr />
+          <button type="button" class="menu-item" data-action="search">
+            <span>Search Google</span>
+          </button>
+          <button type="button" class="menu-item" data-action="image">
+            <span>Create image</span>
+          </button>
+          <button type="button" class="menu-item" data-action="tools">
+            <span>More tools</span>
+          </button>
+        </div>
+
+        <form id="chat-form" class="composer-card">
+          <div class="composer-row">
+            <button id="plus-btn" type="button" class="icon-btn" title="Add or tools" aria-expanded="false">+</button>
+            <input id="file-input" type="file" multiple hidden accept="image/*,.pdf,.txt,.csv,.md,.json" />
+            <input id="folder-input" type="file" webkitdirectory directory multiple hidden />
+
+            <input id="msg-input" type="text" placeholder="Ask Zulqarnain ChatGPT" autocomplete="off" />
+
+            <select id="model-select" class="model-select" title="Select model">
+              <option value="auto" selected>Auto</option>
+              <option value="gemini-2.5-flash">2.5 Flash</option>
+              <option value="gemini-3.5-flash-lite">3.5 Flash Lite</option>
+            </select>
+
+            <button id="mic-btn" type="button" class="icon-btn" title="Bol kar poochein">Mic</button>
+            <button id="action-btn" type="submit" class="send-btn">Send</button>
+          </div>
+        </form>
+
+        <div class="mode-switch" role="tablist" aria-label="Workspace mode">
+          <button type="button" class="mode-pill active" data-mode="chat">Chat</button>
+          <button type="button" class="mode-pill" data-mode="task">Task</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
